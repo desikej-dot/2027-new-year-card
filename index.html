@@ -1,6 +1,34 @@
-<!doctype html>
-<html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027 정미년 연하장</title>
-<link rel="stylesheet" href="style.css"></head>
-<body><div class="shell"><header><button class="secondary" id="collection">나의 행운 보관함</button></header><main id="main"></main><footer>2027 丁未 · 작은 새해의 선물</footer></div>
-<script src="script.js" defer></script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10172b"><title>2027 정미년 연하장 · 구름세계</title><link rel="stylesheet" href="style.css"></head><body><main class="world" id="world" data-stage="intro"><div class="bg" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div><img class="cloud left" src="assets/cloud-bank.webp" alt=""><img class="cloud right" src="assets/cloud-bank.webp" alt="">
+<button class="home" id="home" aria-label="처음으로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
+<button class="collection-link" id="collectionHome">행운 보관함</button><section class="stage intro" id="intro"><p class="greeting">한 해 동안 정말 수고 많았어요.</p><div class="meaning"><h1 class="year">2027 정미년</h1><p class="defs">불의 온기 丁 · 양의 포근함 未</p><p class="message">당신을 기다려 온 행운이<br>이제 만날 준비를 마쳤어요.</p><button id="meet" class="cta">만나볼까요?</button></div></section>
+<section class="collect" id="collect" hidden aria-label="행운알갱이 모으기"><div class="guide"><h2>밤하늘의 별 중 마음에 드는 세 개를 골라 주세요.</h2><p id="count" role="status" aria-live="polite">0 / 3</p></div><div class="pouch-wrap" id="pouchWrap"><img id="bag" src="assets/pouch-open.webp" alt="별과 구름 장식이 있는 니들펠트 주머니의 열린 상태"></div></section><div class="starfield" id="sky" hidden></div>
+<section class="stage finish" id="finish" hidden><h2 id="finishTitle">행운을 모두 담았어요.</h2><img id="finishBag" src="assets/pouch-open.webp" alt="행운을 담은 주머니"><p id="finishCopy">행운이 흩어지지 않도록<br>주머니를 조여 주세요.</p><button class="cta" id="closeBag">주머니 조이기</button><button class="cta" id="go" hidden>공방으로 가기</button></section>
+<section class="workshop" id="workshop" hidden data-lit="false"><div class="workshop-art" id="workshopArt" aria-hidden="true">
+<img class="scene-prop" id="pourBag" src="assets/pouch-closed.webp" alt="">
+<img class="scene-prop" id="potLid" src="assets/pot-lid.webp" alt="" hidden>
+<div id="hearth"></div><img class="scene-prop" id="flame" src="assets/felt-flame.webp" alt="" hidden>
+<img class="scene-prop" id="popSheep" src="assets/sheep-chance.webp" alt="" hidden>
+<div id="pourStars"></div><div id="sparks"></div></div>
+<div class="workshop-copy"><h2 id="workTitle">작은 행운 공방</h2><p id="workCopy" role="status" aria-live="polite">모아 온 행운을 냄비에 담아주세요.</p>
+<button class="cta" id="pour">주머니 비우기</button><button class="cta" id="lid" hidden>뚜껑 닫기</button>
+<button class="cta match-action" id="light" hidden><img src="assets/felt-match.webp" alt="">불 지피기</button>
+<button class="cta" id="wish" hidden>소원을 빌었어요</button><button class="cta" id="reveal" hidden>행운양 만나러 가기</button></div></section>
+<section class="result" id="result" hidden><div class="result-copy"><p>당신의 2027년에 찾아온 행운</p><h2 id="resultName">기회양</h2><p id="resultWish"></p></div><img id="resultSheep" src="assets/sheep-chance.webp" alt="기회양"><div class="result-actions"><button class="cta" id="makeCard">나만의 연하장 만들기</button><button class="cta secondary-cta" id="collectionResult">행운 보관함</button><button class="cta secondary-cta" id="back">처음으로</button></div></section>
+<section class="collection-stage" id="collection" hidden><button class="collection-return" id="collectionReturn">돌아가기</button><div class="collection-inner"><header class="collection-header"><h2 id="collectionTitle" tabindex="-1">행운 보관함</h2><p>당신에게 찾아온 행운을 여기에 모아두었어요.</p><div class="collection-meter"><span>만난 행운</span><span id="collectionCount" class="count" role="status" aria-live="polite">0 / 9</span></div></header><section id="collectionDetail" class="collection-detail" aria-label="만난 행운의 메시지" hidden><img id="detailSheep" alt=""><div><p id="detailMeaning" class="detail-meaning"></p><h3 id="detailName" tabindex="-1"></h3><p id="detailWish"></p><button class="detail-card" id="detailCard">이 행운으로 연하장 만들기</button></div><button class="detail-close" id="detailClose" aria-label="상세 닫기">×</button></section><div class="patch-grid" id="collectionGrid" aria-label="행운양 보관함"></div><p class="collection-note" id="collectionNote">현재 만날 수 있는 행운양은 9종이에요. (전체 목표 27종)</p><p class="collection-note" id="storageNote" hidden>이 환경에서는 기록이 저장되지 않아 창을 닫으면 사라질 수 있어요.</p></div></section>
+
+<section class="card-stage" id="cardStage" hidden>
+<button class="collection-return" id="cardReturn">돌아가기</button>
+<h2 id="cardHeading" tabindex="-1">행운을 전해요</h2><p class="card-sub">당신에게 찾아온 행운을 새해 인사에 담아보세요.</p>
+<div class="card-layout">
+<div class="preview-area"><canvas id="cardCanvas" width="1080" height="1350" role="img" aria-label="연하장 미리보기"></canvas></div>
+<div class="card-editor">
+<h3 id="cardSheepName"></h3><p class="editor-wish" id="cardDefaultWish"></p>
+<label for="cardRecipient">받는 사람 (선택)</label><input id="cardRecipient" type="text" maxlength="20" placeholder="어떻게 불러드릴까요?" autocomplete="off">
+<div class="field-line"><label for="cardMessage">새해 인사</label><small id="cardCount">0 / 60</small></div>
+<textarea id="cardMessage" maxlength="60" rows="3" aria-describedby="cardCount"></textarea>
+<button class="text-button" id="cardReset">기본 문구로 되돌리기</button>
+<div class="save-row"><button id="cardSave" disabled>이미지 저장</button><button id="cardShare" disabled>공유하기</button></div>
+<p id="cardStatus" role="status" aria-live="polite"></p>
+</div></div>
+</section>
+</main><script src="script.js" defer></script></body></html>
