@@ -7,3 +7,5 @@
 - 이미지 직접 공유는 지원 환경에서 제공
 
 정적 사이트: index.html, style.css, script.js, assets/
+
+배포 주소: https://desikej-dot.github.io/2027-new-year-card/
