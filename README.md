@@ -9,3 +9,5 @@
 정적 사이트: index.html, style.css, script.js, assets/
 
 배포 주소: https://desikej-dot.github.io/2027-new-year-card/
+
+현재 버전: V4.47
